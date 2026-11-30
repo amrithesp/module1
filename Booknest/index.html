@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover books, explore new authors and manage your personal reading library with BookNest.">
+    <meta name="theme-color" content="#f8f7f4">
+
+    <title>BookNest | Your Personal Reading Space</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script type="module" src="js/app.js"></script>
+</head>
+
+<body>
+
+    <!-- Application -->
+    <div id="app">
+
+        <!-- HEADER -->
+        <header class="site-header">
+            <div class="header-container">
+
+                <a href="#discover" class="logo" aria-label="BookNest home">
+                    <span class="logo-icon">B</span>
+                    <span class="logo-text">BookNest</span>
+                </a>
+
+                <nav class="main-navigation" aria-label="Main navigation">
+                    <a href="#discover" class="nav-link active"
+                       data-view="discover" aria-current="page">
+                        Discover
+                    </a>
+
+                    <a href="#library" class="nav-link"
+                       data-view="library">
+                        My Library
+                    </a>
+                </nav>
+
+                <div class="header-actions">
+                    <button type="button" class="theme-toggle"
+                            id="theme-toggle"
+                            aria-label="Switch to dark mode">
+                        ☾
+                    </button>
+
+                    <button type="button" class="menu-toggle"
+                            id="menu-toggle"
+                            aria-label="Open navigation menu"
+                            aria-expanded="false"
+                            aria-controls="main-navigation">
+                        ☰
+                    </button>
+                </div>
+
+            </div>
+        </header>
+
+
+        <main id="main-content">
+
+            <!-- DISCOVER VIEW -->
+            <section id="discover-view" class="page-view">
+
+                <!-- HERO -->
+                <section class="hero-section" aria-labelledby="hero-title">
+                    <div class="hero-content">
+
+                        <span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
+
+                        <h1 id="hero-title">
+                            Discover a world<br>
+                            between <span>pages.</span>
+                        </h1>
+
+                        <p>
+                            Explore inspiring stories, discover new authors
+                            and find your next favourite book.
+                        </p>
+
+                        <form id="search-form" class="search-form" role="search">
+
+                            <label for="book-search" class="visually-hidden">
+                                Search books or authors
+                            </label>
+
+                            <span aria-hidden="true">⌕</span>
+
+                            <input
+                                type="search"
+                                id="book-search"
+                                name="query"
+                                placeholder="Search by book title or author..."
+                                autocomplete="off">
+
+                            <button type="submit">Search</button>
+
+                        </form>
+
+                    </div>
+
+                    <div class="hero-decoration" aria-hidden="true">
+                        <span>✦</span>
+                    </div>
+                </section>
+
+
+                <!-- FEATURED INTRODUCTION -->
+                <section class="content-section" aria-labelledby="discover-heading">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">EXPLORE YOUR NEXT READ</span>
+                            <h2 id="discover-heading">Find your next favourite</h2>
+                            <p>Handpicked discoveries for curious minds.</p>
+                        </div>
+                    </div>
+
+
+                    <!-- FILTERS -->
+                    <div class="filter-container">
+
+                        <div class="category-filters" aria-label="Book categories">
+                            <button type="button" class="filter-btn active"
+                                    data-category="all" aria-pressed="true">
+                                All Books
+                            </button>
+
+                            <button type="button" class="filter-btn"
+                                    data-category="fiction" aria-pressed="false">
+                                Fiction
+                            </button>
+
+                            <button type="button" class="filter-btn"
+                                    data-category="science" aria-pressed="false">
+                                Science
+                            </button>
+
+                            <button type="button" class="filter-btn"
+                                    data-category="history" aria-pressed="false">
+                                History
+                            </button>
+
+                            <button type="button" class="filter-btn"
+                                    data-category="fantasy" aria-pressed="false">
+                                Fantasy
+                            </button>
+                        </div>
+
+                        <div class="sort-control">
+                            <label for="sort-books">Sort by:</label>
+                            <select id="sort-books" name="sort">
+                                <option value="relevance">Relevance</option>
+                                <option value="title">Title A–Z</option>
+                                <option value="year">Newest first</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <!-- RESULTS INFORMATION -->
+                    <div class="results-header">
+                        <p id="results-count" aria-live="polite">
+                            Discovering books...
+                        </p>
+                    </div>
+
+
+                    <!-- LOADING STATE -->
+                    <div id="loading-state" class="loading-state"
+                         role="status" aria-label="Loading books" hidden>
+
+                        <div class="skeleton-grid">
+                            <div class="book-skeleton"></div>
+                            <div class="book-skeleton"></div>
+                            <div class="book-skeleton"></div>
+                            <div class="book-skeleton"></div>
+                        </div>
+
+                        <p>Finding wonderful books for you...</p>
+                    </div>
+
+
+                    <!-- ERROR STATE -->
+                    <div id="error-state" class="state-message" role="alert" hidden>
+
+                        <span class="state-icon" aria-hidden="true">!</span>
+
+                        <h3>Something went wrong</h3>
+
+                        <p id="error-message">
+                            We couldn't load the books. Please try again.
+                        </p>
+
+                        <button type="button" id="retry-btn" class="primary-btn">
+                            Try Again
+                        </button>
+
+                    </div>
+
+
+                    <!-- EMPTY STATE -->
+                    <div id="empty-state" class="state-message" hidden>
+
+                        <span class="state-icon" aria-hidden="true">⌕</span>
+
+                        <h3>No books found</h3>
+
+                        <p>Try another title, author or category.</p>
+
+                        <button type="button" id="clear-search-btn"
+                                class="secondary-btn">
+                            Clear Search
+                        </button>
+
+                    </div>
+
+
+                    <!-- SUCCESS STATE: BOOK GRID -->
+                    <div id="book-grid" class="book-grid"
+                         aria-label="Book search results">
+                    </div>
+
+
+                    <!-- LOAD MORE -->
+                    <div class="load-more-container">
+                        <button type="button" id="load-more-btn"
+                                class="secondary-btn" hidden>
+                            Load More Books
+                        </button>
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- BOOK DETAILS VIEW -->
+            <section id="details-view" class="page-view"
+                     aria-labelledby="details-title" hidden>
+
+                <div class="content-section">
+
+                    <button type="button" class="back-btn" id="back-to-discover">
+                        ← Back to Discover
+                    </button>
+
+                    <div id="book-details-content" class="book-details">
+
+                        <div class="details-placeholder">
+                            <p>Select a book to see its details.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MY LIBRARY VIEW -->
+            <section id="library-view" class="page-view"
+                     aria-labelledby="library-title" hidden>
+
+                <section class="content-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">YOUR PERSONAL COLLECTION</span>
+                            <h1 id="library-title">My Library</h1>
+                            <p>Your books, your journey, your stories.</p>
+                        </div>
+
+                        <button type="button" id="add-book-btn"
+                                class="primary-btn">
+                            + Add a Book
+                        </button>
+                    </div>
+
+
+                    <!-- READING STATISTICS -->
+                    <div class="library-stats">
+
+                        <article class="stat-card">
+                            <span>Total Books</span>
+                            <strong id="total-books">0</strong>
+                        </article>
+
+                        <article class="stat-card">
+                            <span>Currently Reading</span>
+                            <strong id="reading-books">0</strong>
+                        </article>
+
+                        <article class="stat-card">
+                            <span>Completed</span>
+                            <strong id="completed-books">0</strong>
+                        </article>
+
+                    </div>
+
+
+                    <!-- LIBRARY FILTER -->
+                    <div class="library-controls">
+
+                        <label for="library-filter">Reading status:</label>
+
+                        <select id="library-filter">
+                            <option value="all">All Books</option>
+                            <option value="want-to-read">Want to Read</option>
+                            <option value="reading">Currently Reading</option>
+                            <option value="completed">Completed</option>
+                        </select>
+
+                    </div>
+
+
+                    <!-- LIBRARY EMPTY STATE -->
+                    <div id="library-empty" class="state-message" hidden>
+                        <span class="state-icon" aria-hidden="true">♡</span>
+                        <h3>Your library is waiting</h3>
+                        <p>Discover books and save them to your collection.</p>
+
+                        <button type="button" id="explore-books-btn"
+                                class="primary-btn">
+                            Explore Books
+                        </button>
+                    </div>
+
+
+                    <!-- LIBRARY BOOKS -->
+                    <div id="library-grid" class="book-grid">
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- ADD BOOK FORM -->
+            <dialog id="add-book-dialog" class="book-dialog"
+                    aria-labelledby="add-book-title">
+
+                <div class="dialog-header">
+                    <h2 id="add-book-title">Add a Personal Book</h2>
+
+                    <button type="button" id="close-dialog-btn"
+                            aria-label="Close form">
+                        ×
+                    </button>
+                </div>
+
+                <form id="add-book-form">
+
+                    <div class="form-group">
+                        <label for="new-book-title">Book Title</label>
+                        <input type="text" id="new-book-title"
+                               name="title" required maxlength="150">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new-book-author">Author</label>
+                        <input type="text" id="new-book-author"
+                               name="author" required maxlength="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new-book-status">Reading Status</label>
+                        <select id="new-book-status" name="status" required>
+                            <option value="want-to-read">Want to Read</option>
+                            <option value="reading">Currently Reading</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+
+                    <div class="dialog-actions">
+                        <button type="button" id="cancel-dialog-btn"
+                                class="secondary-btn">
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="primary-btn">
+                            Save Book
+                        </button>
+                    </div>
+
+                </form>
+
+            </dialog>
+
+        </main>
+
+
+        <!-- NOTIFICATION AREA -->
+        <div id="notification" class="notification"
+             role="status" aria-live="polite" aria-atomic="true">
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer class="site-footer">
+
+            <div class="footer-content">
+                <a href="#discover" class="logo">
+                    <span class="logo-icon">B</span>
+                    <span class="logo-text">BookNest</span>
+                </a>
+
+                <p>Every book opens a new world.</p>
+
+                <p class="copyright">
+                    © 2026 BookNest. Made for readers.
+                </p>
+            </div>
+
+        </footer>
+
+    </div>
+
+</body>
+</html>
