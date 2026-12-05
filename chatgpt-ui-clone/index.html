@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatGPT UI Clone</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-top">
+                <div class="logo">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+
+                <button class="sidebar-toggle" aria-label="Close sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>New chat</span>
+                </button>
+
+                <button class="nav-item">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Search chats</span>
+                </button>
+
+                <button class="nav-item">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Library</span>
+                </button>
+
+                <button class="nav-item">
+                    <i class="fa-solid fa-code"></i>
+                    <span>Codex</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-section">
+                <h4>Chats</h4>
+                <p class="chat-empty">Your conversations will appear here.</p>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">R</div>
+                <div class="profile-info">
+                    <span class="profile-name">Your Name</span>
+                    <span class="profile-plan">Free plan</span>
+                </div>
+                <i class="fa-solid fa-ellipsis"></i>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Navigation -->
+            <header class="topbar">
+                <button class="mobile-menu" aria-label="Open sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="model-name">
+                    ChatGPT
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+
+                <button class="share-button">
+                    <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                    <span>Share</span>
+                </button>
+            </header>
+
+            <!-- Chat Area -->
+            <section class="chat-area">
+
+                <div class="welcome-section">
+                    <h1>What can I help with?</h1>
+                </div>
+
+                <!-- Prompt Input -->
+                <div class="input-container">
+
+                    <textarea
+                        placeholder="Ask anything"
+                        rows="1"
+                        aria-label="Ask anything">
+                    </textarea>
+
+                    <div class="input-actions">
+
+                        <div class="left-actions">
+                            <button aria-label="Add attachment">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+
+                            <button class="tool-button">
+                                <i class="fa-solid fa-globe"></i>
+                                <span>Search</span>
+                            </button>
+                        </div>
+
+                        <div class="right-actions">
+                            <button class="voice-button" aria-label="Voice input">
+                                <i class="fa-solid fa-microphone"></i>
+                            </button>
+
+                            <button class="send-button" aria-label="Send">
+                                <i class="fa-solid fa-arrow-up"></i>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Suggested Actions -->
+                <div class="suggestions">
+
+                    <button class="suggestion">
+                        <i class="fa-regular fa-image"></i>
+                        <span>Create image</span>
+                    </button>
+
+                    <button class="suggestion">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <span>Make a plan</span>
+                    </button>
+
+                    <button class="suggestion">
+                        <i class="fa-solid fa-code"></i>
+                        <span>Code</span>
+                    </button>
+
+                    <button class="suggestion">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Learn</span>
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer">
+                ChatGPT can make mistakes. Check important info.
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
